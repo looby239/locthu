@@ -139,7 +139,12 @@ button, input, textarea {
 .envelope-overlay {
   position: fixed;
   inset: 0;
-  background: linear-gradient(135deg, var(--color-dark-gradient-start), var(--color-dark-gradient-mid), var(--color-dark-gradient-end));
+  background-image: 
+    linear-gradient(135deg, rgba(var(--color-overlay-rgb), 0.65), rgba(var(--color-overlay-rgb), 0.82)),
+    url('assets/gallery_2.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -1687,6 +1692,11 @@ button, input, textarea {
   
   .gallery-item.wide {
     grid-column: span 1;
+    aspect-ratio: 3 / 4;
+  }
+  
+  .gallery-item.tall {
+    grid-row: span 1;
     aspect-ratio: 3 / 4;
   }
 }

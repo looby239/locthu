@@ -22,7 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
     "assets/gallery_5.webp",
     "assets/gallery_6.webp",
     "assets/gallery_7.webp",
-    "assets/gallery_8.webp"
+    "assets/gallery_8.webp",
+    "assets/gallery_9.webp",
+    "assets/gallery_10.webp"
   ];
   let currentLightboxIndex = 0;
 
