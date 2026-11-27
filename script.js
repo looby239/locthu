@@ -18,11 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
     "assets/gallery_1.webp",
     "assets/gallery_2.webp",
     "assets/gallery_3.webp",
-    "assets/gallery_4.webp",
-    "assets/gallery_5.webp",
     "assets/gallery_6.webp",
     "assets/gallery_7.webp",
-    "assets/gallery_8.webp",
     "assets/gallery_9.webp",
     "assets/gallery_10.webp"
   ];
