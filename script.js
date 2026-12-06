@@ -510,7 +510,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       const attendance = document.getElementById("rsvp-attendance").value;
       const guests = document.getElementById("rsvp-guests").value;
-      const bus = document.querySelector('input[name="rsvp-bus"]:checked').value;
+      const busInput = document.querySelector('input[name="rsvp-bus"]:checked');
+      const bus = busInput ? busInput.value : "";
       const vegetarian = document.querySelector('input[name="rsvp-diet"]:checked').value;
       const note = document.getElementById("rsvp-note").value;
 
