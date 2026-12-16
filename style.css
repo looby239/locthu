@@ -143,7 +143,7 @@ button, input, textarea {
     linear-gradient(135deg, rgba(var(--color-overlay-rgb), 0.65), rgba(var(--color-overlay-rgb), 0.82)),
     url('assets/gallery_2.webp');
   background-size: cover;
-  background-position: center;
+  background-position: center 18%;
   background-repeat: no-repeat;
   z-index: 9999;
   display: flex;
@@ -428,7 +428,8 @@ button, input, textarea {
   inset: 0;
   background-image: url('assets/gallery_3.webp');
   background-size: cover;
-  background-position: center 30%;
+  background-position: center 8%;
+  transform-origin: center top;
   filter: brightness(0.65) contrast(1.05);
   z-index: 1;
   transform: scale(1.05);
