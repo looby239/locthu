@@ -15,8 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Gallery images list (40 images converted to lightweight WebP)
   const GALLERY_COUNT = 40;
-  const gallerySlider = document.getElementById("gallery-slider");
-  const assetsPrefix = (gallerySlider && gallerySlider.dataset.assetsPrefix) || "assets/";
+  const galleryGridEl = document.getElementById("gallery-grid");
+  const assetsPrefix = (galleryGridEl && galleryGridEl.dataset.assetsPrefix) || "assets/";
   const galleryImages = Array.from(
     { length: GALLERY_COUNT },
     (_, i) => `${assetsPrefix}gallery_${i + 1}.webp`
@@ -25,7 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
     { length: GALLERY_COUNT },
     (_, i) => `${assetsPrefix}thumbs/gallery_${i + 1}.webp`
   );
-  let currentSlideIndex = 0;
   let currentLightboxIndex = 0;
 
   // Cấu hình URL Web App Google Apps Script để lưu phản hồi RSVP vào Google Sheet
@@ -386,16 +385,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ----------------------------------------------------
-  // 10. GALLERY SWIPEABLE SLIDER, THUMBNAILS & LIGHTBOX
+  // 10. GALLERY GRID & SWIPEABLE LIGHTBOX WITH THUMBNAILS
   // ----------------------------------------------------
-  const galleryTrack = document.getElementById("gallery-track");
-  const galleryThumbsEl = document.getElementById("gallery-thumbs");
-  const galleryPrevBtn = document.getElementById("gallery-prev");
-  const galleryNextBtn = document.getElementById("gallery-next");
-  const galleryCounterEl = document.getElementById("gallery-counter");
-  const galleryZoomBtn = document.getElementById("gallery-zoom-btn");
+  const galleryItems = document.querySelectorAll(".gallery-item");
   const lightboxCounterEl = document.getElementById("lightbox-counter");
-  let thumbButtons = [];
+  const lightboxThumbsEl = document.getElementById("lightbox-thumbs");
+  let lightboxThumbButtons = [];
+  let lightboxThumbsInitialized = false;
 
   function lockScroll() {
     document.documentElement.classList.add("locked");
@@ -409,108 +405,32 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function setActiveSlideUI(index, scrollThumb = true) {
-    currentSlideIndex = Math.max(0, Math.min(index, galleryImages.length - 1));
-    if (galleryCounterEl) {
-      galleryCounterEl.textContent = `${currentSlideIndex + 1} / ${galleryImages.length}`;
-    }
-    thumbButtons.forEach((btn, i) => {
-      const isActive = i === currentSlideIndex;
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-selected", isActive ? "true" : "false");
-    });
-    if (scrollThumb && galleryThumbsEl && thumbButtons[currentSlideIndex]) {
-      const activeThumb = thumbButtons[currentSlideIndex];
-      const targetLeft =
-        activeThumb.offsetLeft - galleryThumbsEl.clientWidth / 2 + activeThumb.clientWidth / 2;
-      galleryThumbsEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-    }
-  }
+  function initLightboxThumbs() {
+    if (lightboxThumbsInitialized || !lightboxThumbsEl) return;
+    lightboxThumbsInitialized = true;
+    const frag = document.createDocumentFragment();
 
-  function goToSlide(index, smooth = true) {
-    const wrapped = (index + galleryImages.length) % galleryImages.length;
-    setActiveSlideUI(wrapped, true);
-    if (galleryTrack) {
-      galleryTrack.scrollTo({
-        left: wrapped * galleryTrack.clientWidth,
-        behavior: smooth ? "smooth" : "auto"
-      });
-    }
-  }
-
-  if (galleryTrack && galleryThumbsEl) {
-    const slideFrag = document.createDocumentFragment();
-    const thumbFrag = document.createDocumentFragment();
-
-    galleryImages.forEach((src, index) => {
-      // Main slide
-      const slide = document.createElement("div");
-      slide.className = "gallery-slide";
-      slide.dataset.index = String(index);
+    galleryThumbsSrc.forEach((thumbSrc, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lightbox-thumb";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-label", `Xem ảnh ${index + 1}`);
       const img = document.createElement("img");
-      img.src = src;
+      img.src = thumbSrc;
       img.alt = `Ảnh cưới ${index + 1}`;
-      img.loading = index < 2 ? "eager" : "lazy";
+      img.loading = "lazy";
       img.decoding = "async";
-      slide.appendChild(img);
-      slide.addEventListener("click", () => openLightbox(index));
-      slideFrag.appendChild(slide);
-
-      // Small thumbnail
-      const thumbBtn = document.createElement("button");
-      thumbBtn.type = "button";
-      thumbBtn.className = index === 0 ? "gallery-thumb active" : "gallery-thumb";
-      thumbBtn.setAttribute("role", "tab");
-      thumbBtn.setAttribute("aria-selected", index === 0 ? "true" : "false");
-      thumbBtn.setAttribute("aria-label", `Xem ảnh ${index + 1}`);
-      const thumbImg = document.createElement("img");
-      thumbImg.src = galleryThumbsSrc[index];
-      thumbImg.alt = `Thumbnail ảnh cưới ${index + 1}`;
-      thumbImg.loading = "lazy";
-      thumbImg.decoding = "async";
-      thumbBtn.appendChild(thumbImg);
-
-      thumbBtn.addEventListener("click", () => {
-        if (currentSlideIndex === index) {
-          openLightbox(index);
-        } else {
-          goToSlide(index, true);
-        }
+      btn.appendChild(img);
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        updateLightboxImage(index);
       });
-
-      thumbButtons.push(thumbBtn);
-      thumbFrag.appendChild(thumbBtn);
+      lightboxThumbButtons.push(btn);
+      frag.appendChild(btn);
     });
 
-    galleryTrack.appendChild(slideFrag);
-    galleryThumbsEl.appendChild(thumbFrag);
-    setActiveSlideUI(0, false);
-
-    // Sync active slide when user swipes on mobile
-    let scrollRaf = null;
-    galleryTrack.addEventListener("scroll", () => {
-      if (scrollRaf) return;
-      scrollRaf = requestAnimationFrame(() => {
-        scrollRaf = null;
-        const slideWidth = galleryTrack.clientWidth;
-        if (slideWidth > 0) {
-          const newIndex = Math.round(galleryTrack.scrollLeft / slideWidth);
-          if (newIndex !== currentSlideIndex && newIndex >= 0 && newIndex < galleryImages.length) {
-            setActiveSlideUI(newIndex, true);
-          }
-        }
-      });
-    }, { passive: true });
-
-    if (galleryPrevBtn) {
-      galleryPrevBtn.addEventListener("click", () => goToSlide(currentSlideIndex - 1, true));
-    }
-    if (galleryNextBtn) {
-      galleryNextBtn.addEventListener("click", () => goToSlide(currentSlideIndex + 1, true));
-    }
-    if (galleryZoomBtn) {
-      galleryZoomBtn.addEventListener("click", () => openLightbox(currentSlideIndex));
-    }
+    lightboxThumbsEl.appendChild(frag);
   }
 
   function updateLightboxImage(index) {
@@ -519,9 +439,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (lightboxCounterEl) {
       lightboxCounterEl.textContent = `${currentLightboxIndex + 1} / ${galleryImages.length}`;
     }
+    lightboxThumbButtons.forEach((btn, i) => {
+      const isActive = i === currentLightboxIndex;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+    if (lightboxThumbsEl && lightboxThumbButtons[currentLightboxIndex]) {
+      const activeThumb = lightboxThumbButtons[currentLightboxIndex];
+      const targetLeft =
+        activeThumb.offsetLeft - lightboxThumbsEl.clientWidth / 2 + activeThumb.clientWidth / 2;
+      lightboxThumbsEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    }
   }
 
+  galleryItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      const index = parseInt(item.getAttribute("data-index"), 10) || 0;
+      openLightbox(index);
+    });
+  });
+
   function openLightbox(index) {
+    initLightboxThumbs();
     updateLightboxImage(index);
     lightboxModal.classList.add("show");
     lockScroll();
@@ -530,10 +469,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeLightbox() {
     lightboxModal.classList.remove("show");
     unlockScroll();
-    // Sync main slider to the photo the user was viewing in lightbox
-    if (currentLightboxIndex !== currentSlideIndex) {
-      goToSlide(currentLightboxIndex, false);
-    }
   }
 
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
@@ -546,6 +481,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let lbTouchStartX = 0;
     let lbTouchStartY = 0;
     lightboxModal.addEventListener("touchstart", (e) => {
+      if (lightboxThumbsEl && lightboxThumbsEl.contains(e.target)) return;
       if (e.touches.length === 1) {
         lbTouchStartX = e.touches[0].clientX;
         lbTouchStartY = e.touches[0].clientY;
@@ -553,6 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
 
     lightboxModal.addEventListener("touchend", (e) => {
+      if (lightboxThumbsEl && lightboxThumbsEl.contains(e.target)) return;
       if (e.changedTouches.length === 1) {
         const dx = e.changedTouches[0].clientX - lbTouchStartX;
         const dy = e.changedTouches[0].clientY - lbTouchStartY;
