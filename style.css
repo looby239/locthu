@@ -141,9 +141,9 @@ button, input, textarea {
   inset: 0;
   background-image: 
     linear-gradient(135deg, rgba(var(--color-overlay-rgb), 0.65), rgba(var(--color-overlay-rgb), 0.82)),
-    url('assets/gallery_2.webp');
+    url('assets/envelope_bg.webp');
   background-size: cover;
-  background-position: center 18%;
+  background-position: center;
   background-repeat: no-repeat;
   z-index: 9999;
   display: flex;
@@ -426,7 +426,7 @@ button, input, textarea {
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url('assets/gallery_3.webp');
+  background-image: url('assets/hero_bg.webp');
   background-size: cover;
   background-position: center 8%;
   transform-origin: center top;
