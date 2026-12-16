@@ -297,77 +297,32 @@
           <h2>Album Ảnh Cưới</h2>
         </div>
 
-        <div class="gallery-grid">
-          <!-- Image 1 -->
-          <div class="gallery-item reveal" data-index="0">
-            <img src="../assets/gallery_1.webp" alt="Wedding Album Image 1">
-            <div class="gallery-overlay">
+        <div class="gallery-slider reveal" id="gallery-slider" data-assets-prefix="../assets/">
+          <div class="gallery-stage">
+            <div class="gallery-track" id="gallery-track"></div>
+
+            <button type="button" class="gallery-nav-btn gallery-prev" id="gallery-prev" aria-label="Ảnh trước">
               <svg viewBox="0 0 24 24">
-                <path
-                  d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
               </svg>
-            </div>
-          </div>
-          <!-- Image 2 -->
-          <div class="gallery-item wide reveal" data-index="1">
-            <img src="../assets/gallery_2.webp" alt="Wedding Album Image 2">
-            <div class="gallery-overlay">
+            </button>
+            <button type="button" class="gallery-nav-btn gallery-next" id="gallery-next" aria-label="Ảnh tiếp theo">
               <svg viewBox="0 0 24 24">
-                <path
-                  d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
               </svg>
-            </div>
-          </div>
-          <!-- Image 3 -->
-          <div class="gallery-item reveal" data-index="2">
-            <img src="../assets/gallery_3.webp" alt="Wedding Album Image 3">
-            <div class="gallery-overlay">
+            </button>
+
+            <div class="gallery-counter" id="gallery-counter">1 / 40</div>
+            <button type="button" class="gallery-zoom-btn" id="gallery-zoom-btn" aria-label="Phóng to ảnh">
               <svg viewBox="0 0 24 24">
-                <path
-                  d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
               </svg>
-            </div>
+              Phóng to
+            </button>
           </div>
-          <!-- Image 6 -->
-          <div class="gallery-item reveal" data-index="3">
-            <img src="../assets/gallery_6.webp" alt="Wedding Album Image 6">
-            <div class="gallery-overlay">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-              </svg>
-            </div>
-          </div>
-          <!-- Image 7 -->
-          <div class="gallery-item reveal" data-index="4">
-            <img src="../assets/gallery_7.webp" alt="Wedding Album Image 7">
-            <div class="gallery-overlay">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-              </svg>
-            </div>
-          </div>
-          <!-- Image 9 -->
-          <div class="gallery-item reveal" data-index="5">
-            <img src="../assets/gallery_9.webp" alt="Wedding Album Image 9">
-            <div class="gallery-overlay">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-              </svg>
-            </div>
-          </div>
-          <!-- Image 10 -->
-          <div class="gallery-item reveal" data-index="6">
-            <img src="../assets/gallery_10.webp" alt="Wedding Album Image 10">
-            <div class="gallery-overlay">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-              </svg>
-            </div>
-          </div>
+
+          <div class="gallery-thumbs" id="gallery-thumbs" role="tablist" aria-label="Chọn ảnh trong album"></div>
+          <p class="gallery-swipe-hint">Vuốt trái/phải để xem ảnh • Chạm ảnh hoặc chọn thumbnail để phóng to</p>
         </div>
       </div>
     </section>
@@ -566,14 +521,14 @@
         </svg>
       </div>
       <div class="modal-body">
-        <h3 class="modal-title">Quà mừng đến Chú Rể</h3>
+        <h3 class="modal-title">Quà mừng đến Cô Dâu</h3>
 
-        <img class="qr-code-img" src="../assets/qr_groom.webp" alt="Groom QR Code">
+        <img class="qr-code-img" src="../assets/qr_bride.webp" alt="Bride QR Code">
 
         <div class="bank-info-box">
-          <div class="bank-row">Ngân hàng: <span>TPBank (TPB)</span></div>
-          <div class="bank-row">Số tài khoản: <span id="groom-acct-num">03878504601</span></div>
-          <div class="bank-row">Chủ tài khoản: <span>NGUYEN THANH LOC</span></div>
+          <div class="bank-row">Ngân hàng: <span>Vietcombank (VCB)</span></div>
+          <div class="bank-row">Số tài khoản: <span id="groom-acct-num">1036008223</span></div>
+          <div class="bank-row">Chủ tài khoản: <span>NGUYEN THI MINH THU</span></div>
           <button class="btn-copy-account" data-target="groom-acct-num">Sao chép</button>
         </div>
         <p style="font-size: 0.8rem; color: var(--color-text-muted);">Quét mã QR bằng App Ngân hàng để chuyển khoản
@@ -603,6 +558,7 @@
     <div class="modal-container lightbox-container">
       <img id="lightbox-img" class="lightbox-img" src="" alt="Zoomed wedding album photo">
     </div>
+    <div class="lightbox-counter" id="lightbox-counter">1 / 40</div>
   </div>
 
   <!-- Toast Notification Container -->
