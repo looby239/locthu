@@ -1808,6 +1808,30 @@ button, input, textarea {
 }
 
 @media (max-width: 768px) {
+  .envelope-overlay {
+    background-image:
+      linear-gradient(135deg, rgba(var(--color-overlay-rgb), 0.32), rgba(var(--color-overlay-rgb), 0.48)),
+      url('assets/envelope_bg.webp');
+  }
+
+  .envelope-card {
+    background: rgba(243, 247, 244, 0.56);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+
+  body[data-page="vuquy"] .envelope-card,
+  body.page-vuquy .envelope-card {
+    background: rgba(255, 245, 247, 0.56);
+  }
+
+  .envelope-card .envelope-names,
+  .envelope-card .envelope-date,
+  .envelope-card .envelope-invite-label {
+    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.7);
+  }
+
   .section-padding {
     padding: 60px 0;
   }
