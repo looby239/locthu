@@ -1,0 +1,247 @@
+/* Google Fonts with full Vietnamese support */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap');
+
+:root {
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --color-ivory: #fffaf6;
+  --color-champagne: #f5dcc0;
+  --color-muted: rgba(255, 245, 238, 0.8);
+  --surface-glass: rgba(24, 11, 15, 0.46);
+  --surface-border: rgba(255, 238, 228, 0.24);
+  --surface-highlight: rgba(255, 248, 242, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #1a0c10;
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.thankyou-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding:
+    clamp(20px, 4vh, 44px)
+    clamp(16px, 4vw, 36px)
+    max(clamp(22px, 5.5vh, 56px), env(safe-area-inset-bottom));
+  isolation: isolate;
+}
+
+/* Full-bleed background photograph */
+.hero-bg-image {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  z-index: -2;
+  user-select: none;
+  pointer-events: none;
+  animation: photoSettle 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Warm cinematic bottom vignette keeping the couple's faces luminous */
+.hero-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(22, 9, 13, 0.78) 0%,
+    rgba(22, 9, 13, 0.44) 34%,
+    rgba(22, 9, 13, 0.08) 60%,
+    rgba(22, 9, 13, 0.04) 100%
+  );
+}
+
+/* Frosted glass thank-you panel anchored below the couple's faces */
+.thankyou-card {
+  width: 100%;
+  max-width: 760px;
+  padding: clamp(22px, 3.6vw, 36px) clamp(20px, 4.8vw, 48px);
+  text-align: center;
+  background: var(--surface-glass);
+  border: 1px solid var(--surface-border);
+  border-radius: 22px;
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  box-shadow:
+    0 24px 60px rgba(12, 4, 7, 0.38),
+    inset 0 1px 0 var(--surface-highlight);
+  opacity: 0;
+  transform: translateY(18px);
+  animation: cardReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.thankyou-message {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.05vw, 1.32rem);
+  font-weight: 400;
+  line-height: 1.78;
+  letter-spacing: 0.008em;
+  color: var(--color-ivory);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.28);
+  text-wrap: pretty;
+}
+
+.thankyou-divider {
+  width: 72px;
+  height: 1px;
+  margin: clamp(14px, 2.4vh, 20px) auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 220, 192, 0.7) 50%,
+    transparent 100%
+  );
+}
+
+.album-link-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 245, 238, 0.08);
+  border: 1px solid rgba(245, 220, 192, 0.22);
+  font-family: var(--font-sans);
+  font-size: clamp(0.84rem, 1.5vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  color: var(--color-champagne);
+  text-decoration: none;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+a.album-link-row:hover,
+a.album-link-row:focus-visible {
+  background: rgba(255, 245, 238, 0.16);
+  border-color: rgba(245, 220, 192, 0.5);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.album-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+.album-status {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+@keyframes photoSettle {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes cardReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Portrait tablet & mobile framing: center groom & bride in upper viewport */
+@media (max-width: 768px), (orientation: portrait) {
+  .hero-bg-image {
+    object-position: 65% 28%;
+  }
+
+  .thankyou-card {
+    max-width: 580px;
+    border-radius: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-bg-image {
+    object-position: 67% 26%;
+  }
+
+  .thankyou-page {
+    padding:
+      16px
+      14px
+      max(20px, env(safe-area-inset-bottom));
+  }
+
+  .thankyou-card {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+
+  .thankyou-message {
+    font-size: 0.96rem;
+    line-height: 1.72;
+  }
+
+  .album-link-row {
+    padding: 7px 14px;
+    font-size: 0.83rem;
+  }
+}
+
+/* Short landscape viewports (e.g. rotated phones) */
+@media (max-height: 520px) and (orientation: landscape) {
+  html,
+  body {
+    overflow-y: auto;
+  }
+
+  .thankyou-page {
+    padding-bottom: 16px;
+  }
+
+  .thankyou-card {
+    padding: 16px 24px;
+  }
+
+  .thankyou-divider {
+    margin: 10px auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-image,
+  .thankyou-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
