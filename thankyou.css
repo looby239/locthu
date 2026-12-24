@@ -222,7 +222,7 @@ body {
   );
   transform: translateX(-160%) skewX(-20deg);
   pointer-events: none;
-  animation: albumSheen 4.4s ease-in-out 3.2s infinite;
+  animation: albumSheen 5.2s ease-in-out calc(3.2s + var(--item-i, 0) * 0.22s) infinite;
 }
 
 a.album-link-row:hover,
@@ -364,7 +364,7 @@ a.album-link-row:hover .album-external-icon {
 
 @media (max-width: 480px) {
   .hero-bg-image {
-    object-position: 67% 24%;
+    object-position: 67% 26%;
   }
 
   .thankyou-page {
@@ -375,7 +375,7 @@ a.album-link-row:hover .album-external-icon {
   }
 
   .thankyou-card {
-    padding: 18px 16px;
+    padding: 18px 14px;
     border-radius: 16px;
   }
 
@@ -389,18 +389,36 @@ a.album-link-row:hover .album-external-icon {
   }
 
   .album-section {
-    gap: 8px;
+    gap: 9px;
   }
 
   .album-links {
-    flex-direction: column;
-    gap: 7px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .album-link-row {
     width: 100%;
-    padding: 8px 14px;
-    font-size: 0.82rem;
+    padding: 9px 10px;
+    gap: 5px;
+    font-size: 0.76rem;
+    letter-spacing: 0.01em;
+  }
+
+  .album-icon {
+    display: none;
+  }
+
+  .album-external-icon {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .album-links {
+    grid-template-columns: 1fr;
   }
 }
 
