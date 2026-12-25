@@ -79,8 +79,8 @@ body {
 /* Frosted glass thank-you panel anchored below the couple's faces */
 .thankyou-card {
   width: 100%;
-  max-width: 840px;
-  padding: clamp(20px, 3.2vw, 32px) clamp(20px, 4vw, 40px);
+  max-width: 980px;
+  padding: clamp(20px, 3vw, 30px) clamp(20px, 3.2vw, 34px);
   text-align: center;
   background: var(--surface-glass);
   border: 1px solid var(--surface-border);
@@ -96,6 +96,8 @@ body {
 }
 
 .thankyou-message {
+  max-width: 760px;
+  margin: 0 auto;
   font-family: var(--font-serif);
   font-size: clamp(1rem, 2.05vw, 1.32rem);
   font-weight: 400;
@@ -400,10 +402,14 @@ a.album-link-row:hover .album-external-icon {
 
   .album-link-row {
     width: 100%;
-    padding: 9px 10px;
+    padding: 8px 10px;
     gap: 5px;
     font-size: 0.76rem;
     letter-spacing: 0.01em;
+  }
+
+  .album-link-row:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .album-icon {
